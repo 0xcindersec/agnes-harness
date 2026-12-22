@@ -10,6 +10,8 @@ on:
         default: false
         description: Run configured real providers
 permissions: { contents: read }
+# Build native helpers against the repository glibc baseline (see ci.yml, ci-local.yml, ci-native.yml).
+env: { AGNES_NATIVE_BUILDER: glibc228 }
 jobs:
   simulated:
     name: '[SIMULATED] nightly stability'
